@@ -9,13 +9,7 @@ export default function countUniaueValueSpaceOfn(arr: number[]): number {
 // solution 2 time: O(n) and space: O(1)
 export function countUniaueValueSpaceOf1(arr: number[]): number {
     if(arr.length === 0) return 0;
-    let uniqueValuesCount = 1, i = 0, j = i + 1;
-    while(j < arr.length){
-        if(arr[i] !== arr[j]){
-            uniqueValuesCount++;
-            i = j;
-            j = i + 1;
-        }else j++;
-    }
-    return uniqueValuesCount;
+    let uniqueValues: number = 1;
+    for(let i = 0; i < arr.length - 1; i++) if(arr[i] !== arr[i + 1]) uniqueValues++;
+    return uniqueValues;
 }
